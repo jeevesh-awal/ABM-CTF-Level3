@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 6: Guess the Pass - ABM CTF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#challenge" class="nav-link active">Challenge</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="challenge-page">
+            <div class="container">
+                <div class="challenge-header">
+                    <h1 class="challenge-title">
+                        <i class="fas fa-lock"></i>
+                        Guess the Pass
+                    </h1>
+                    <p class="challenge-category">Web Security - Weak Authentication</p>
+                </div>
+
+                <div class="challenge-content">
+                    <div class="challenge-description">
+                        <h3>Challenge Description</h3>
+                        <p>
+                            You've discovered a user account that uses extremely weak credentials. Many users still use 
+                            common, easily guessable passwords despite security warnings. This challenge simulates a 
+                            real-world scenario where poor password practices create security vulnerabilities.
+                        </p>
+                        <p>
+                            Your task is to guess the username and password combination to gain access to the account 
+                            and retrieve the flag. Think about the most commonly used passwords and usernames.
+                        </p>
+                    </div>
+
+                    <div class="login-form">
+                        <h4><i class="fas fa-user-shield"></i> User Account Login</h4>
+                        <form id="weak-login-form" onsubmit="return attemptWeakLogin(event)">
+                            <div style="margin: 15px 0;">
+                                <label for="weak-username" style="display: block; margin-bottom: 5px; color: #cccccc;">Username:</label>
+                                <input type="text" id="weak-username" name="username" placeholder="Try common usernames..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #555; border-radius: 5px; color: white;">
+                            </div>
+                            <div style="margin: 15px 0;">
+                                <label for="weak-password" style="display: block; margin-bottom: 5px; color: #cccccc;">Password:</label>
+                                <input type="password" id="weak-password" name="password" placeholder="Try common passwords..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #555; border-radius: 5px; color: white;">
+                            </div>
+                            <button type="submit" class="submit-button" style="width: 100%; margin-top: 15px;">
+                                <i class="fas fa-key"></i> Attempt Login
+                            </button>
+                        </form>
+                        
+                        <div id="weak-login-result" style="margin-top: 20px;"></div>
+                    </div>
+
+                    <div class="challenge-hint">
+                        <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                        <p>
+                            Think about the most common username and password combinations. Consider default credentials, 
+                            simple patterns, or passwords that people commonly use. The username might be something obvious 
+                            like "admin", "user", or "administrator".
+                        </p>
+                    </div>
+
+                    <div class="challenge-interactive">
+                        <h4>Common Weak Credentials</h4>
+                        <p>Here are some examples of commonly used weak credentials:</p>
+                        
+                        <div class="weak-creds-examples" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div>
+                                    <h5 style="color: #ff6b35;">Common Usernames:</h5>
+                                    <ul style="color: #cccccc; margin-left: 20px; font-family: monospace;">
+                                        <li>admin</li>
+                                        <li>administrator</li>
+                                        <li>user</li>
+                                        <li>root</li>
+                                        <li>guest</li>
+                                        <li>test</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 style="color: #ff6b35;">Common Passwords:</h5>
+                                    <ul style="color: #cccccc; margin-left: 20px; font-family: monospace;">
+                                        <li>password</li>
+                                        <li>123456</li>
+                                        <li>password123</li>
+                                        <li>admin</li>
+                                        <li>qwerty</li>
+                                        <li>letmein</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="brute-force-helper" style="margin: 20px 0;">
+                            <h5>Credential Testing Helper</h5>
+                            <button class="submit-button" onclick="tryCommonCreds()" style="margin-right: 10px;">
+                                <i class="fas fa-robot"></i> Try Common Combinations
+                            </button>
+                            <button class="submit-button" onclick="showPasswordHint()">
+                                <i class="fas fa-question-circle"></i> Get Password Hint
+                            </button>
+                            
+                            <div id="password-hint" style="display: none; margin-top: 15px; padding: 15px; background: rgba(255,107,53,0.1); border: 1px solid #ff6b35; border-radius: 8px; color: #ff6b35;">
+                                <i class="fas fa-info-circle"></i> The password contains the word "password" followed by three digits...
+                            </div>
+                        </div>
+
+                        <div class="attempt-counter" style="margin: 20px 0; text-align: center;">
+                            <span style="color: #cccccc;">Login Attempts: <span id="attempt-count" style="color: #00ff41; font-weight: bold;">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ABM College CTF Challenge. Challenge 6 of 9</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let attemptCount = 0;
+        
+        function attemptWeakLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('weak-username').value;
+            const password = document.getElementById('weak-password').value;
+            const resultDiv = document.getElementById('weak-login-result');
+            
+            attemptCount++;
+            document.getElementById('attempt-count').textContent = attemptCount;
+            
+            // Check for correct weak credentials
+            if (username.toLowerCase() === 'admin' && password === 'password123') {
+                resultDiv.innerHTML = `
+                    <div class="result-message success">
+                        <i class="fas fa-unlock"></i> Access Granted!<br>
+                        <strong>Welcome, Administrator!</strong><br>
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(0,255,65,0.2); border-radius: 8px;">
+                            <i class="fas fa-flag"></i> <strong>Flag:</strong> ABM{easy_password_found}<br>
+                            <small style="color: #cccccc;">Credentials: admin / password123</small>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Provide helpful feedback
+                let feedback = "Access Denied! ";
+                if (username.toLowerCase() === 'admin') {
+                    feedback += "Correct username, but wrong password.";
+                } else if (password === 'password123') {
+                    feedback += "Correct password, but wrong username.";
+                } else {
+                    feedback += "Both username and password are incorrect.";
+                }
+                
+                resultDiv.innerHTML = `
+                    <div class="result-message error">
+                        <i class="fas fa-lock"></i> ${feedback}<br>
+                        <small>Try again with different credentials.</small>
+                    </div>
+                `;
+            }
+            
+            return false;
+        }
+        
+        function tryCommonCreds() {
+            const commonCombos = [
+                ['admin', 'admin'],
+                ['admin', 'password'],
+                ['user', 'user'],
+                ['administrator', '123456'],
+                ['root', 'root']
+            ];
+            
+            const randomCombo = commonCombos[Math.floor(Math.random() * commonCombos.length)];
+            document.getElementById('weak-username').value = randomCombo[0];
+            document.getElementById('weak-password').value = randomCombo[1];
+            
+            const resultDiv = document.getElementById('weak-login-result');
+            resultDiv.innerHTML = `
+                <div style="background: rgba(0,204,255,0.1); border: 1px solid #00ccff; border-radius: 8px; padding: 15px; color: #00ccff;">
+                    <i class="fas fa-info-circle"></i> Trying: ${randomCombo[0]} / ${randomCombo[1]}<br>
+                    Click "Attempt Login" to test these credentials.
+                </div>
+            `;
+        }
+        
+        function showPasswordHint() {
+            const hintDiv = document.getElementById('password-hint');
+            hintDiv.style.display = hintDiv.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Initialize challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            CTF.initializeChallenge();
+        });
+    </script>
+</body>
+</html>
+

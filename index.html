@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABM College CTF Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#challenges" class="nav-link">Challenges</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="glitch" data-text="ABM COLLEGE">ABM COLLEGE</span>
+                        <span class="subtitle">Capture The Flag Challenge</span>
+                    </h1>
+                    <p class="hero-description">
+                        Welcome to the ABM College Cybersecurity Challenge! Test your skills across 9 different challenges covering web security, cryptography, and digital forensics.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">9</span>
+                            <span class="stat-label">Challenges</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">Medium</span>
+                            <span class="stat-label">Difficulty</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">ABM{}</span>
+                            <span class="stat-label">Flag Format</span>
+                        </div>
+                    </div>
+                    <button class="cta-button" onclick="scrollToChallenges()">
+                        <span>Start Hacking</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges" class="challenges">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-flag"></i>
+                    Challenge Categories
+                </h2>
+                
+                <div class="challenge-grid">
+                    <div class="challenge-card web" onclick="openChallenge('challenge1.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Hidden Message</h3>
+                        <p>Web Security - HTML Inspection</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">100 pts</div>
+                    </div>
+
+                    <div class="challenge-card web" onclick="openChallenge('challenge2.html')">
+                        <div class="challenge-icon">
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <h3>Obscure Script</h3>
+                        <p>Web Security - JavaScript Obfuscation</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">150 pts</div>
+                    </div>
+
+                    <div class="challenge-card crypto" onclick="openChallenge('challenge3.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3>Ancient Secret</h3>
+                        <p>Cryptography - Caesar Cipher</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">120 pts</div>
+                    </div>
+
+                    <div class="challenge-card forensics" onclick="openChallenge('challenge4.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h3>Exif Explorer</h3>
+                        <p>Forensics - Image Metadata</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">130 pts</div>
+                    </div>
+
+                    <div class="challenge-card web" onclick="openChallenge('challenge5.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Login Bypass</h3>
+                        <p>Web Security - SQL Injection</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">180 pts</div>
+                    </div>
+
+                    <div class="challenge-card web" onclick="openChallenge('challenge6.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Guess the Pass</h3>
+                        <p>Web Security - Weak Authentication</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">110 pts</div>
+                    </div>
+
+                    <div class="challenge-card crypto" onclick="openChallenge('challenge7.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <h3>Encoded Message</h3>
+                        <p>Cryptography - Base64 Decoding</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">90 pts</div>
+                    </div>
+
+                    <div class="challenge-card forensics" onclick="openChallenge('challenge8.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                        <h3>Hidden in Plain Sight</h3>
+                        <p>Forensics - Steganography</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">200 pts</div>
+                    </div>
+
+                    <div class="challenge-card web" onclick="openChallenge('challenge9.html')">
+                        <div class="challenge-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Robot's Secret</h3>
+                        <p>Web Security - Information Disclosure</p>
+                        <div class="challenge-difficulty">
+                            <span class="difficulty-badge medium">Medium</span>
+                        </div>
+                        <div class="challenge-points">80 pts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ABM College CTF Challenge. Good luck, hacker!</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

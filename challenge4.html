@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 4: Exif Explorer - ABM CTF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#challenge" class="nav-link active">Challenge</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="challenge-page">
+            <div class="container">
+                <div class="challenge-header">
+                    <h1 class="challenge-title">
+                        <i class="fas fa-image"></i>
+                        Exif Explorer
+                    </h1>
+                    <p class="challenge-category">Forensics - Image Metadata</p>
+                </div>
+
+                <div class="challenge-content">
+                    <div class="challenge-description">
+                        <h3>Challenge Description</h3>
+                        <p>
+                            Digital images often contain hidden information in their metadata, known as EXIF (Exchangeable Image File Format) data. 
+                            This metadata can include camera settings, GPS coordinates, timestamps, and sometimes even hidden messages.
+                        </p>
+                        <p>
+                            Your task is to examine the image below and extract the flag from its EXIF metadata. You'll need to use 
+                            specialized tools or online EXIF viewers to reveal the hidden information.
+                        </p>
+                    </div>
+
+                    <div class="challenge-image" style="text-align: center; margin: 30px 0;">
+                        <h4>Challenge Image:</h4>
+                        <img src="challenge4_image.jpg" alt="Challenge Image" style="max-width: 100%; height: auto; border: 2px solid #00ff41; border-radius: 10px; margin: 20px 0;">
+                        <p style="color: #cccccc; font-size: 0.9rem;">
+                            <i class="fas fa-download"></i> 
+                            <a href="challenge4_image.jpg" download style="color: #00ff41; text-decoration: none;">
+                                Download Image for Analysis
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="challenge-hint">
+                        <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                        <p>
+                            EXIF data contains technical information about how the photo was taken. Look for unusual entries in the metadata 
+                            that might contain the flag. You can use online EXIF viewers, command-line tools like `exiftool`, or 
+                            image editing software to examine the metadata.
+                        </p>
+                    </div>
+
+                    <div class="challenge-interactive">
+                        <h4>EXIF Analysis Tools</h4>
+                        <p>Here are some tools you can use to analyze the image metadata:</p>
+                        
+                        <div class="tools-list" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <h5>Online Tools:</h5>
+                            <ul style="color: #cccccc; margin-left: 20px;">
+                                <li><a href="https://exifdata.com" target="_blank" style="color: #00ff41;">ExifData.com</a> - Online EXIF viewer</li>
+                                <li><a href="https://www.metadata2go.com" target="_blank" style="color: #00ff41;">Metadata2Go.com</a> - Metadata extractor</li>
+                                <li><a href="https://exif.regex.info/exif.cgi" target="_blank" style="color: #00ff41;">Jeffrey's Image Metadata Viewer</a></li>
+                            </ul>
+                            
+                            <h5 style="margin-top: 20px;">Command Line Tools:</h5>
+                            <ul style="color: #cccccc; margin-left: 20px;">
+                                <li><code style="color: #ff6b35;">exiftool image.jpg</code> - Extract all metadata</li>
+                                <li><code style="color: #ff6b35;">identify -verbose image.jpg</code> - ImageMagick metadata</li>
+                            </ul>
+                        </div>
+
+                        <div class="metadata-simulation" style="background: rgba(0,255,65,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <h5>Simulated EXIF Data Preview:</h5>
+                            <button class="submit-button" onclick="showMetadata()">
+                                <i class="fas fa-search"></i> Show Metadata
+                            </button>
+                            <div id="metadata-display" style="display: none; margin-top: 15px; font-family: monospace; color: #ffffff; background: #1a1a1a; padding: 15px; border-radius: 5px;">
+                                <pre>
+Camera Make: Canon
+Camera Model: EOS 5D Mark IV
+Date Taken: 2024:03:15 14:30:22
+GPS Latitude: 45.123456
+GPS Longitude: -123.654321
+ISO Speed: 100
+Aperture: f/8.0
+Shutter Speed: 1/125
+Focal Length: 24mm
+Artist: ABM{metadata_is_key}
+Copyright: © 2024 ABM College
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ABM College CTF Challenge. Challenge 4 of 9</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showMetadata() {
+            const metadataDiv = document.getElementById('metadata-display');
+            metadataDiv.style.display = metadataDiv.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Initialize challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            CTF.initializeChallenge();
+        });
+    </script>
+</body>
+</html>
+

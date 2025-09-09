@@ -1,0 +1,19 @@
+# ABM College CTF - robots.txt
+# This file tells web crawlers which parts of our site to avoid
+
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Disallow: /backup/
+Disallow: /secret-flag-file.txt
+Disallow: /internal/
+Disallow: /.git/
+
+# Allow access to public areas
+Allow: /
+Allow: /challenges/
+Allow: /public/
+
+# Sitemap location
+Sitemap: https://abm-ctf.example.com/sitemap.xml
+

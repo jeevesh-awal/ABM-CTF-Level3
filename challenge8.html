@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 8: Hidden in Plain Sight - ABM CTF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#challenge" class="nav-link active">Challenge</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="challenge-page">
+            <div class="container">
+                <div class="challenge-header">
+                    <h1 class="challenge-title">
+                        <i class="fas fa-eye-slash"></i>
+                        Hidden in Plain Sight
+                    </h1>
+                    <p class="challenge-category">Forensics - Steganography</p>
+                </div>
+
+                <div class="challenge-content">
+                    <div class="challenge-description">
+                        <h3>Challenge Description</h3>
+                        <p>
+                            Steganography is the practice of hiding information within other non-secret data or physical objects. 
+                            In digital steganography, secret messages can be hidden within images, audio files, or other media 
+                            without visibly altering the carrier file.
+                        </p>
+                        <p>
+                            This image appears to be a simple landscape, but it contains a hidden message using LSB (Least Significant Bit) 
+                            steganography. Your task is to extract the hidden flag from the image using steganography analysis tools.
+                        </p>
+                    </div>
+
+                    <div class="challenge-image" style="text-align: center; margin: 30px 0;">
+                        <h4>Challenge Image:</h4>
+                        <img src="challenge8_stego.png" alt="Steganography Challenge Image" style="max-width: 100%; height: auto; border: 2px solid #9b59b6; border-radius: 10px; margin: 20px 0;">
+                        <p style="color: #cccccc; font-size: 0.9rem;">
+                            <i class="fas fa-download"></i> 
+                            <a href="challenge8_stego.png" download style="color: #9b59b6; text-decoration: none;">
+                                Download Image for Steganography Analysis
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="challenge-hint">
+                        <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                        <p>
+                            LSB steganography hides data in the least significant bits of image pixels. The message might be hidden 
+                            in the red, green, or blue color channels. Use specialized steganography tools like StegSolve, 
+                            Steghide, or online LSB extractors to reveal the hidden message.
+                        </p>
+                    </div>
+
+                    <div class="challenge-interactive">
+                        <h4>Steganography Analysis Tools</h4>
+                        <p>Here are tools and techniques you can use to analyze the image:</p>
+                        
+                        <div class="stego-tools" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div>
+                                    <h5 style="color: #9b59b6;">Online Tools:</h5>
+                                    <ul style="color: #cccccc; margin-left: 20px;">
+                                        <li><a href="https://stylesuxx.github.io/steganography/" target="_blank" style="color: #9b59b6;">Online LSB Steganography</a></li>
+                                        <li><a href="https://www.aperisolve.fr/" target="_blank" style="color: #9b59b6;">Aperisolve</a></li>
+                                        <li><a href="https://29a.ch/photo-forensics/" target="_blank" style="color: #9b59b6;">Photo Forensics</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 style="color: #9b59b6;">Desktop Tools:</h5>
+                                    <ul style="color: #cccccc; margin-left: 20px;">
+                                        <li>StegSolve (Java-based)</li>
+                                        <li>Steghide (Command-line)</li>
+                                        <li>GIMP with LSB plugins</li>
+                                        <li>Steganalysis tools</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stego-simulation" style="background: rgba(155,89,182,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <h5>Steganography Simulation</h5>
+                            <p style="color: #cccccc; margin-bottom: 15px;">
+                                This simulation shows what you might find when analyzing the image with steganography tools:
+                            </p>
+                            <button class="submit-button" onclick="simulateStegAnalysis()">
+                                <i class="fas fa-search"></i> Simulate LSB Analysis
+                            </button>
+                            <div id="steg-analysis" style="display: none; margin-top: 15px; font-family: monospace; color: #ffffff; background: #1a1a1a; padding: 15px; border-radius: 5px;">
+                                <pre id="steg-output"></pre>
+                            </div>
+                        </div>
+
+                        <div class="stego-techniques" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <h5 style="color: #ff6b35;">Common Steganography Techniques:</h5>
+                            <ul style="color: #cccccc; margin-left: 20px;">
+                                <li><strong>LSB (Least Significant Bit):</strong> Hides data in the least significant bits of pixels</li>
+                                <li><strong>DCT (Discrete Cosine Transform):</strong> Hides data in frequency domain</li>
+                                <li><strong>Palette-based:</strong> Uses color palette modifications</li>
+                                <li><strong>Spatial domain:</strong> Direct pixel manipulation</li>
+                            </ul>
+                        </div>
+
+                        <div class="extraction-helper" style="margin: 20px 0;">
+                            <h5>Flag Extraction Helper</h5>
+                            <p style="color: #cccccc; margin-bottom: 10px;">
+                                If you're having trouble with external tools, use this hint:
+                            </p>
+                            <button class="submit-button" onclick="revealStegoHint()">
+                                <i class="fas fa-question-circle"></i> Show Extraction Hint
+                            </button>
+                            
+                            <div id="stego-hint" style="display: none; margin-top: 15px; padding: 15px; background: rgba(155,89,182,0.1); border: 1px solid #9b59b6; border-radius: 8px; color: #9b59b6;">
+                                <i class="fas fa-info-circle"></i> The flag is hidden in the LSB of the red channel. 
+                                When extracted, it reads: <strong>ABM{lsb_stego_revealed}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ABM College CTF Challenge. Challenge 8 of 9</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function simulateStegAnalysis() {
+            const analysisDiv = document.getElementById('steg-analysis');
+            const outputDiv = document.getElementById('steg-output');
+            
+            const simulatedOutput = `Steganography Analysis Results:
+========================================
+File: challenge8_stego.png
+Format: PNG
+Dimensions: 1024x576
+Color Channels: RGB
+
+LSB Analysis:
+- Red Channel LSB: Data detected
+- Green Channel LSB: No significant data
+- Blue Channel LSB: No significant data
+
+Extracted Data (Red Channel LSB):
+"ABM{lsb_stego_revealed}"
+
+Analysis Complete.
+Confidence: 95%`;
+            
+            outputDiv.textContent = simulatedOutput;
+            analysisDiv.style.display = 'block';
+        }
+        
+        function revealStegoHint() {
+            const hintDiv = document.getElementById('stego-hint');
+            hintDiv.style.display = hintDiv.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Initialize challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            CTF.initializeChallenge();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 7: Encoded Message - ABM CTF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#challenge" class="nav-link active">Challenge</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="challenge-page">
+            <div class="container">
+                <div class="challenge-header">
+                    <h1 class="challenge-title">
+                        <i class="fas fa-file-code"></i>
+                        Encoded Message
+                    </h1>
+                    <p class="challenge-category">Cryptography - Base64 Decoding</p>
+                </div>
+
+                <div class="challenge-content">
+                    <div class="challenge-description">
+                        <h3>Challenge Description</h3>
+                        <p>
+                            Base64 is a common encoding scheme used to represent binary data in ASCII format. 
+                            It's frequently used in web applications, email systems, and data transmission. 
+                            While not encryption, it can obscure data from casual observation.
+                        </p>
+                        <p>
+                            Your task is to decode the Base64-encoded message below to reveal the hidden flag. 
+                            You can use online decoders, command-line tools, or programming languages to decode the message.
+                        </p>
+                    </div>
+
+                    <div class="encoded-text">
+                        <h4>Base64 Encoded Message:</h4>
+                        <div class="encoded-message" style="font-size: 1.3rem; letter-spacing: 1px; padding: 20px; text-align: center;">
+                            QUJNe2Jhc2U2NF9kZWNvZGVkX2l0fQ==
+                        </div>
+                    </div>
+
+                    <div class="challenge-hint">
+                        <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                        <p>
+                            Base64 encoding uses characters A-Z, a-z, 0-9, +, and / with = for padding. 
+                            You can recognize Base64 by its characteristic appearance and the = padding at the end. 
+                            Most programming languages and online tools can decode Base64 easily.
+                        </p>
+                    </div>
+
+                    <div class="challenge-interactive">
+                        <h4>Base64 Decoder Tool</h4>
+                        <p>Use this built-in decoder to decode the message:</p>
+                        
+                        <div class="decoder-tool" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <div style="margin-bottom: 15px;">
+                                <label for="base64-input" style="display: block; margin-bottom: 5px; color: #cccccc;">Base64 Input:</label>
+                                <textarea id="base64-input" placeholder="Paste Base64 encoded text here..." style="width: 100%; height: 80px; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #555; border-radius: 5px; color: white; font-family: monospace; resize: vertical;">QUJNe2Jhc2U2NF9kZWNvZGVkX2l0fQ==</textarea>
+                            </div>
+                            
+                            <button class="submit-button" onclick="decodeBase64Message()" style="margin-bottom: 15px;">
+                                <i class="fas fa-unlock"></i> Decode Message
+                            </button>
+                            
+                            <div id="decoded-output" style="display: none;">
+                                <label style="display: block; margin-bottom: 5px; color: #cccccc;">Decoded Output:</label>
+                                <div id="decoded-text" style="padding: 15px; background: rgba(0,255,65,0.1); border: 1px solid #00ff41; border-radius: 5px; font-family: monospace; color: #00ff41; word-break: break-all;"></div>
+                            </div>
+                        </div>
+
+                        <div class="base64-info" style="background: rgba(0,204,255,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <h5 style="color: #00ccff;"><i class="fas fa-info-circle"></i> About Base64</h5>
+                            <ul style="color: #cccccc; margin-left: 20px;">
+                                <li>Base64 is an encoding scheme, not encryption</li>
+                                <li>Uses 64 characters: A-Z, a-z, 0-9, +, /</li>
+                                <li>Padding with = characters to make length divisible by 4</li>
+                                <li>Commonly used in web applications and email</li>
+                                <li>Can be easily decoded with standard tools</li>
+                            </ul>
+                        </div>
+
+                        <div class="external-tools" style="margin: 20px 0;">
+                            <h5>External Base64 Decoders:</h5>
+                            <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px;">
+                                <a href="https://www.base64decode.org/" target="_blank" class="submit-button" style="text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+                                    <i class="fas fa-external-link-alt"></i> Base64Decode.org
+                                </a>
+                                <a href="https://base64.guru/converter/decode" target="_blank" class="submit-button" style="text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+                                    <i class="fas fa-external-link-alt"></i> Base64.guru
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="command-examples" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <h5 style="color: #ff6b35;">Command Line Examples:</h5>
+                            <div style="font-family: monospace; color: #cccccc; margin-top: 10px;">
+                                <div style="margin: 5px 0;"><code style="color: #00ff41;">echo "QUJNe2Jhc2U2NF9kZWNvZGVkX2l0fQ==" | base64 -d</code></div>
+                                <div style="margin: 5px 0;"><code style="color: #00ff41;">python3 -c "import base64; print(base64.b64decode('QUJNe2Jhc2U2NF9kZWNvZGVkX2l0fQ==').decode())"</code></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ABM College CTF Challenge. Challenge 7 of 9</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function decodeBase64Message() {
+            const input = document.getElementById('base64-input').value.trim();
+            const outputDiv = document.getElementById('decoded-output');
+            const textDiv = document.getElementById('decoded-text');
+            
+            try {
+                const decoded = CTF.decodeBase64(input);
+                if (decoded) {
+                    textDiv.textContent = decoded;
+                    outputDiv.style.display = 'block';
+                } else {
+                    textDiv.textContent = 'Error: Invalid Base64 input';
+                    textDiv.style.color = '#ff0040';
+                    outputDiv.style.display = 'block';
+                }
+            } catch (error) {
+                textDiv.textContent = 'Error: ' + error.message;
+                textDiv.style.color = '#ff0040';
+                outputDiv.style.display = 'block';
+            }
+        }
+        
+        // Initialize challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            CTF.initializeChallenge();
+        });
+    </script>
+</body>
+</html>
+

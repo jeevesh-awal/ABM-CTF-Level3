@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 3: Ancient Secret - ABM CTF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#challenge" class="nav-link active">Challenge</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="challenge-page">
+            <div class="container">
+                <div class="challenge-header">
+                    <h1 class="challenge-title">
+                        <i class="fas fa-key"></i>
+                        Ancient Secret
+                    </h1>
+                    <p class="challenge-category">Cryptography - Caesar Cipher</p>
+                </div>
+
+                <div class="challenge-content">
+                    <div class="challenge-description">
+                        <h3>Challenge Description</h3>
+                        <p>
+                            An ancient Roman general once used a simple cipher to protect his military communications. 
+                            This same technique has been used to encrypt a secret message containing your flag.
+                        </p>
+                        <p>
+                            The Caesar cipher shifts each letter in the alphabet by a fixed number of positions. 
+                            Your task is to decrypt the message below and find the hidden flag. The shift value is 
+                            somewhere between 1 and 25.
+                        </p>
+                    </div>
+
+                    <div class="cipher-text">
+                        <h4>Encrypted Message:</h4>
+                        <div class="encrypted-message">
+                            NOP{FUVSG_PVCURE_FBYIRQ}
+                        </div>
+                    </div>
+
+                    <div class="challenge-hint">
+                        <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                        <p>
+                            Caesar cipher shifts letters by a fixed amount. Try different shift values (1-25) or use online 
+                            Caesar cipher decoders. The most common shift value used by Julius Caesar was 3, but this might be different!
+                        </p>
+                    </div>
+
+                    <div class="challenge-interactive">
+                        <h4>Caesar Cipher Decoder</h4>
+                        <p>Use this tool to help decrypt the message:</p>
+                        
+                        <div class="decoder-tools">
+                            <label for="shift-value">Shift Value (1-25):</label>
+                            <input type="number" id="shift-value" min="1" max="25" value="1" style="margin: 10px; padding: 8px; background: rgba(255,255,255,0.1); border: 1px solid #555; color: white; border-radius: 5px;">
+                            <button class="submit-button" onclick="decryptCaesar()">
+                                <i class="fas fa-unlock"></i> Decrypt
+                            </button>
+                            
+                            <div id="decryption-result" style="margin-top: 20px; padding: 15px; background: rgba(0,255,65,0.1); border-radius: 8px; display: none;">
+                                <h5>Decrypted Text:</h5>
+                                <div id="decrypted-text" style="font-family: monospace; font-size: 1.2rem; color: #00ff41;"></div>
+                            </div>
+                            
+                            <div style="margin-top: 20px;">
+                                <button class="submit-button" onclick="tryAllShifts()">
+                                    <i class="fas fa-list"></i> Try All Shifts
+                                </button>
+                                <div id="all-shifts" style="display: none; margin-top: 15px; max-height: 300px; overflow-y: auto; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ABM College CTF Challenge. Challenge 3 of 9</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function caesarDecrypt(text, shift) {
+            return text.replace(/[A-Za-z]/g, function(char) {
+                const start = char <= 'Z' ? 65 : 97;
+                return String.fromCharCode(((char.charCodeAt(0) - start - shift + 26) % 26) + start);
+            });
+        }
+        
+        function decryptCaesar() {
+            const shift = parseInt(document.getElementById('shift-value').value);
+            const encryptedText = 'NOP{FUVSG_PVCURE_FBYIRQ}';
+            const decrypted = caesarDecrypt(encryptedText, shift);
+            
+            document.getElementById('decrypted-text').textContent = decrypted;
+            document.getElementById('decryption-result').style.display = 'block';
+        }
+        
+        function tryAllShifts() {
+            const encryptedText = 'NOP{FUVSG_PVCURE_FBYIRQ}';
+            const allShiftsDiv = document.getElementById('all-shifts');
+            let html = '<h5>All Possible Shifts:</h5>';
+            
+            for (let shift = 1; shift <= 25; shift++) {
+                const decrypted = caesarDecrypt(encryptedText, shift);
+                html += `<div style="margin: 5px 0; font-family: monospace;">
+                    <strong>Shift ${shift}:</strong> ${decrypted}
+                </div>`;
+            }
+            
+            allShiftsDiv.innerHTML = html;
+            allShiftsDiv.style.display = 'block';
+        }
+        
+        // Initialize challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            CTF.initializeChallenge();
+        });
+    </script>
+</body>
+</html>
+

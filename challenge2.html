@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 2: Obscure Script - ABM CTF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#challenge" class="nav-link active">Challenge</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="challenge-page">
+            <div class="container">
+                <div class="challenge-header">
+                    <h1 class="challenge-title">
+                        <i class="fab fa-js-square"></i>
+                        Obscure Script
+                    </h1>
+                    <p class="challenge-category">Web Security - JavaScript Obfuscation</p>
+                </div>
+
+                <div class="challenge-content">
+                    <div class="challenge-description">
+                        <h3>Challenge Description</h3>
+                        <p>
+                            A developer has hidden a flag inside an obfuscated JavaScript function. The code has been deliberately 
+                            made difficult to read, but the flag can be extracted by understanding what the script does.
+                        </p>
+                        <p>
+                            Your task is to de-obfuscate the JavaScript code below and find the hidden flag. You can use browser 
+                            developer tools, online JavaScript beautifiers, or manual analysis to understand the code's functionality.
+                        </p>
+                    </div>
+
+                    <div class="obfuscated-code">
+                        <h4>Obfuscated JavaScript Code:</h4>
+                        <pre id="obfuscated-script">
+var _0x1234=['QUJNe2pzX2Rlb2JmdXNjYXRvcl9wcm99','charCodeAt','fromCharCode','length'];
+function _0x5678(_0x9abc,_0x1def){
+    var _0x2345=_0x1234[0];
+    var _0x6789='';
+    for(var _0x0abc=0;_0x0abc<_0x2345[_0x1234[3]];_0x0abc++){
+        _0x6789+=String[_0x1234[2]](_0x2345[_0x1234[1]](_0x0abc));
+    }
+    return atob(_0x6789);
+}
+console.log('Flag: ' + _0x5678());
+                        </pre>
+                        <button class="submit-button" onclick="executeObfuscatedCode()" style="margin-top: 15px;">
+                            <i class="fas fa-play"></i> Execute Code
+                        </button>
+                        <div id="code-output" style="margin-top: 15px; color: #00ff41; font-family: monospace;"></div>
+                    </div>
+
+                    <div class="challenge-hint">
+                        <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                        <p>
+                            The code uses an array of strings and character manipulation. Try to understand what each function does step by step. 
+                            You can also use the browser's console to debug the code or use online JavaScript beautifiers to make it more readable.
+                        </p>
+                    </div>
+
+                    <div class="challenge-interactive">
+                        <h4>Debug Tools</h4>
+                        <p>Use these tools to help analyze the code:</p>
+                        
+                        <div class="debug-tools">
+                            <button class="submit-button" onclick="showDeobfuscated()">
+                                <i class="fas fa-eye"></i> Show Deobfuscated Version
+                            </button>
+                            <div id="deobfuscated-code" style="display: none; margin-top: 20px;">
+                                <h5>Deobfuscated Code:</h5>
+                                <pre style="background: #2a2a2a; padding: 15px; border-radius: 5px; color: #ffffff;">
+var encodedFlag = 'QUJNe2pzX2Rlb2JmdXNjYXRvcl9wcm99';
+function decodeFlag() {
+    var base64String = encodedFlag;
+    var result = '';
+    for(var i = 0; i < base64String.length; i++) {
+        result += String.fromCharCode(base64String.charCodeAt(i));
+    }
+    return atob(result);
+}
+console.log('Flag: ' + decodeFlag());
+                                </pre>
+                                <p style="color: #00ff41; margin-top: 10px;">
+                                    The flag is Base64 encoded: <code>QUJNe2pzX2Rlb2JmdXNjYXRvcl9wcm99</code>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ABM College CTF Challenge. Challenge 2 of 9</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function executeObfuscatedCode() {
+            try {
+                var _0x1234=['QUJNe2pzX2Rlb2JmdXNjYXRvcl9wcm99','charCodeAt','fromCharCode','length'];
+                function _0x5678(_0x9abc,_0x1def){
+                    var _0x2345=_0x1234[0];
+                    var _0x6789='';
+                    for(var _0x0abc=0;_0x0abc<_0x2345[_0x1234[3]];_0x0abc++){
+                        _0x6789+=String[_0x1234[2]](_0x2345[_0x1234[1]](_0x0abc));
+                    }
+                    return atob(_0x6789);
+                }
+                var result = _0x5678();
+                document.getElementById('code-output').innerHTML = 'Output: ' + result;
+            } catch (error) {
+                document.getElementById('code-output').innerHTML = 'Error: ' + error.message;
+            }
+        }
+        
+        function showDeobfuscated() {
+            const deobfuscatedDiv = document.getElementById('deobfuscated-code');
+            deobfuscatedDiv.style.display = deobfuscatedDiv.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Initialize challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            CTF.initializeChallenge();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 9: Robot's Secret - ABM CTF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ABM CTF</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#challenge" class="nav-link active">Challenge</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="challenge-page">
+            <div class="container">
+                <div class="challenge-header">
+                    <h1 class="challenge-title">
+                        <i class="fas fa-robot"></i>
+                        Robot's Secret
+                    </h1>
+                    <p class="challenge-category">Web Security - Information Disclosure</p>
+                </div>
+
+                <div class="challenge-content">
+                    <div class="challenge-description">
+                        <h3>Challenge Description</h3>
+                        <p>
+                            The robots.txt file is a standard used by websites to communicate with web crawlers and search engine bots. 
+                            It tells these automated programs which parts of the website they should or shouldn't access. 
+                            However, this file is publicly accessible and can sometimes reveal sensitive directories or files.
+                        </p>
+                        <p>
+                            Your task is to examine this website's robots.txt file and find the hidden flag. The file might contain 
+                            disallowed entries that point to secret areas of the website containing valuable information.
+                        </p>
+                    </div>
+
+                    <div class="robots-info" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <h4><i class="fas fa-info-circle"></i> About robots.txt</h4>
+                        <p style="color: #cccccc; margin-bottom: 15px;">
+                            The robots.txt file is located at the root of a website (e.g., example.com/robots.txt) and contains 
+                            directives for web crawlers. While intended for legitimate purposes, it can inadvertently expose 
+                            sensitive directories to attackers.
+                        </p>
+                        
+                        <div style="background: #1a1a1a; padding: 15px; border-radius: 5px; font-family: monospace; color: #00ff41;">
+                            <strong>Example robots.txt:</strong><br>
+                            User-agent: *<br>
+                            Disallow: /admin/<br>
+                            Disallow: /private/<br>
+                            Disallow: /secret-flag.txt
+                        </div>
+                    </div>
+
+                    <div class="challenge-hint">
+                        <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                        <p>
+                            The robots.txt file is always located at the root directory of a website. Try accessing it by adding 
+                            "/robots.txt" to the website's URL. Look for any "Disallow" entries that might point to interesting 
+                            files or directories containing the flag.
+                        </p>
+                    </div>
+
+                    <div class="challenge-interactive">
+                        <h4>Robots.txt Explorer</h4>
+                        <p>Use these tools to explore the robots.txt file:</p>
+                        
+                        <div class="robots-tools" style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <div style="margin-bottom: 20px;">
+                                <button class="submit-button" onclick="loadRobotsTxt()" style="margin-right: 10px;">
+                                    <i class="fas fa-download"></i> Load robots.txt
+                                </button>
+                                <button class="submit-button" onclick="exploreDisallowed()">
+                                    <i class="fas fa-search"></i> Explore Disallowed Paths
+                                </button>
+                            </div>
+                            
+                            <div id="robots-content" style="display: none; margin-top: 15px;">
+                                <h5>robots.txt Content:</h5>
+                                <div style="background: #1a1a1a; padding: 15px; border-radius: 5px; font-family: monospace; color: #ffffff; border: 1px solid #555;">
+                                    <pre id="robots-text"></pre>
+                                </div>
+                            </div>
+                            
+                            <div id="disallowed-paths" style="display: none; margin-top: 15px;">
+                                <h5>Disallowed Paths Found:</h5>
+                                <div id="paths-list" style="background: rgba(255,107,53,0.1); padding: 15px; border-radius: 5px; border: 1px solid #ff6b35;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secret-access" style="background: rgba(0,255,65,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <h5><i class="fas fa-lock-open"></i> Secret File Access</h5>
+                            <p style="color: #cccccc; margin-bottom: 15px;">
+                                Once you find the disallowed paths, try accessing them to find the flag:
+                            </p>
+                            <button class="submit-button" onclick="accessSecretFile()">
+                                <i class="fas fa-file-alt"></i> Access Secret File
+                            </button>
+                            
+                            <div id="secret-content" style="display: none; margin-top: 15px; padding: 15px; background: rgba(0,255,65,0.2); border-radius: 8px; border: 1px solid #00ff41;">
+                                <h6 style="color: #00ff41;">Secret File Content:</h6>
+                                <div style="font-family: monospace; color: #ffffff; margin-top: 10px;">
+                                    <pre>
+# ABM College CTF - Secret Flag File
+# This file should not be accessible to web crawlers
+# But robots.txt revealed its location!
+
+FLAG: ABM{robots_txt_found}
+
+# Security Note: Never put sensitive information in robots.txt
+# It's publicly accessible and can be read by anyone!
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-lesson" style="background: rgba(255,0,64,0.1); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                            <h5 style="color: #ff0040;"><i class="fas fa-exclamation-triangle"></i> Security Lesson</h5>
+                            <p style="color: #cccccc; font-size: 0.9rem;">
+                                <strong>Never rely on robots.txt for security!</strong> The robots.txt file is publicly accessible 
+                                and should never be used to hide sensitive information. Proper access controls and authentication 
+                                should be implemented instead.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ABM College CTF Challenge. Challenge 9 of 9</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function loadRobotsTxt() {
+            const robotsContent = `# ABM College CTF - robots.txt
+# This file tells web crawlers which parts of our site to avoid
+
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Disallow: /backup/
+Disallow: /secret-flag-file.txt
+Disallow: /internal/
+Disallow: /.git/
+
+# Allow access to public areas
+Allow: /
+Allow: /challenges/
+Allow: /public/
+
+# Sitemap location
+Sitemap: https://abm-ctf.example.com/sitemap.xml`;
+
+            document.getElementById('robots-text').textContent = robotsContent;
+            document.getElementById('robots-content').style.display = 'block';
+        }
+        
+        function exploreDisallowed() {
+            const pathsList = document.getElementById('paths-list');
+            const disallowedDiv = document.getElementById('disallowed-paths');
+            
+            pathsList.innerHTML = `
+                <h6 style="color: #ff6b35; margin-bottom: 10px;">Found Disallowed Paths:</h6>
+                <ul style="color: #cccccc; margin-left: 20px;">
+                    <li><code>/admin/</code> - Administrative interface</li>
+                    <li><code>/private/</code> - Private files directory</li>
+                    <li><code>/backup/</code> - Backup files</li>
+                    <li><code>/secret-flag-file.txt</code> - <strong style="color: #00ff41;">Suspicious file!</strong></li>
+                    <li><code>/internal/</code> - Internal documents</li>
+                    <li><code>/.git/</code> - Git repository</li>
+                </ul>
+                <p style="color: #00ff41; margin-top: 15px;">
+                    <i class="fas fa-arrow-right"></i> The file <code>/secret-flag-file.txt</code> looks promising!
+                </p>
+            `;
+            
+            disallowedDiv.style.display = 'block';
+        }
+        
+        function accessSecretFile() {
+            const secretDiv = document.getElementById('secret-content');
+            secretDiv.style.display = 'block';
+        }
+        
+        // Initialize challenge
+        document.addEventListener('DOMContentLoaded', function() {
+            CTF.initializeChallenge();
+        });
+    </script>
+</body>
+</html>
+
